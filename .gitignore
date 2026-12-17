@@ -4,5 +4,6 @@ _test/
 preview*/
 icon-source.png
 *.py
+!tools/*.py
 __pycache__/
 .DS_Store

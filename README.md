@@ -1,20 +1,24 @@
 # 🥕 서리당근 (seori-karrot)
 
-서리놀이터 **당근·번장 관리** 설치형 웹앱(PWA).
-`드림 당근·번장 관리`(`dream-karrot` v32) 엔진을 그대로 복사해 만들었고, **사이트·데이터·저장소를 100% 따로** 쓴다.
+서리놀이터 **당근 관리** 설치형 웹앱(PWA) — **📸 촬영·분할 → 📥 상품 다운 → 🚚 당근 출고** 3탭.
+`드림 당근셀러`(`dream-karrot-only`) **v5 코드베이스**를 그대로 기반으로 다시 만든 앱이라 **번장 기능은 0%**이고,
+화면·동작·저장 구조가 드림 당근셀러와 같다. 사이트·데이터·저장 키는 100% 따로 쓴다.
 
 - 라이브: **https://jiwoncap1516-creator.github.io/seori-karrot/**
 - 저장소: `jiwoncap1516-creator/seori-karrot` (GitHub Pages, `main` 브랜치 루트)
-- 초기 매장 비밀번호: **1515** (더보기 ⋯ → 🔒 매장 비밀번호 바꾸기로 변경)
+- 초기 매장 비밀번호: **1515** (더보기 ⋯ → 🔒 매장 비밀번호 바꾸기)
+- 서비스워커 캐시: `seori-karrot-v3`
 
-## 화면 4탭 (dream-karrot v30과 기능 동일)
+## 3탭
 
 | 탭 | 하는 일 |
 |---|---|
-| 📸 찍기·분할 | 사진 찍거나 올리면 1~4장 7컷 · 5장 8컷 · 6장 9컷으로 자동 분할 · 가단·총장·사이즈·품번 입력 · AI가 라벨의 브랜드·사이즈를 읽어 판매글 작성 · 저장하면 2번 탭으로 |
-| 📤 업로드·공유 | 분할컷 저장 · 제목·가격·멘트 복사 · 카톡 공유 · ZIP 전체 저장 · 🤖 번장 피클 업로드 |
-| ⚡ 번장 관리 | 번장 등록 상품 · 수령인·주소·송장 입력 · CJ 송장 엑셀 · 🤖 피클 내리기 · 📦 출고완료 |
-| 🥕 당근 출고 | 사진 2장(상품 사진 + 수거 정보) → AI가 5칸(품번·출고 날짜·수거번호·상품명·판매금액) → 📋 출고지시서 → ✅ 출고 완료·오늘 매출 · 📤 카톡 · 수거일별 묶음 · 한·태·영 · 지시서 맨 위 **＋ 판매완료 등록** 버튼 |
+| 1 📸 **촬영·분할** | 사진 찍거나 앨범에서 올리면 장수에 맞춰 **조용히 자동 분할**(1~4장 7컷 · 5장 8컷 · 6장 9컷, 마지막 컷에 품번 `SR-001` 스탬프) → **가단 · 총장 · 사이즈 · 품번** 입력 → **`📥 상품 다운으로 올리기`**(AI가 라벨·사이즈를 읽어 상품명·상세설명 작성) |
+| 2 📥 **상품 다운** | 콤팩트 카드(작은 썸네일 + `품번 · 가단 · 총장 · 사이즈` 한 줄) → 카드마다 `📋 복사` · `⬇️ 다운` · `📤 카톡 공유` / 상단 `📥 전체 한 번에 다운` · `💬 카톡 공유` · 전체 선택 · 검색 · 크게 보기 |
+| 3 🚚 **당근 출고** | **상단 큼직한 2칸 전환 바 `[📝 출고지시서 만들기]` \| `[📋 출고지시서 (N건)]`** 항상 유지 → **사진 2장(사진 1 · 사진 2 · 순서 상관없음)** 을 올리면 AI가 두 장을 모두 보고 **품번 · 출고 날짜 · 수거번호 · 상품명 · 판매금액** 5칸을 채움 → `📋 출고지시서 만들기` → 카드(**사진 2장 나란히** · **수거번호 크게** · **출고 날짜** · **품번 · 상품명 · 판매금액** 만) + **개별 체크 · 전체 선택 · `✅ 출고완료 (N건)` 일괄 · `↩️ 복구`** → 출고완료하면 매출에 합산, `↩️ 복구`로 방금 것 그대로 되돌림 |
+
+- 3번 탭은 **사진 순서를 강제하지 않는다** — 칸 이름이 `사진 1`·`사진 2`이고, 두 장을 한 번에 골라도 1·2번 칸에 자동으로 나뉜다. AI 프롬프트도 "1번 칸이 상품 사진, 2번 칸이 수거 정보라는 보장이 없다"고 알려 준다.
+- 카드 오른쪽 위 작은 `🗑` 로 잘못 만든 지시서를 지울 수 있고, 지운 것도 `↩️ 복구`로 돌아온다. 매출 화면은 지시서 목록 아래 `✅ 매출 보기` 링크로 들어간다.
 
 ## 데이터 분리 (다른 앱과 절대 안 섞임)
 
@@ -22,87 +26,63 @@
 |---|---|---|---|
 | 사이트 | `/dream-karrot/` | `/dream-karrot-only/` | **`/seori-karrot/`** |
 | Firestore | `shops/dream/**` | `shops/dream-karrot-only/**` | **`shops/seori-karrot/**`** |
-| localStorage | `dkpw_*` | `dkonly_*` | **`skpw_*`** |
+| localStorage · IndexedDB | `dkpw_*` | `dkonly_*` | **`skpw_*`** |
 
-- Firestore 경로는 코드의 `var SHOP = 'seori-karrot';` 한 곳으로 모여 있다 → `items` · `config` · `meta` · `share`(사진 포함) 전부 `shops/seori-karrot/` 아래.
+- Firestore 경로는 코드의 `var SHOP = 'seori-karrot';` 한 곳으로 모여 있다 → `items` · `share`(사진 포함) · `dispatches` · `done` · `sales/main` · `meta/main` · `config/main`.
 - `shops/common/config/openai`(공용 OpenAI 키)만 **읽기 전용**으로 같이 쓴다.
-- localStorage·IndexedDB 키는 모두 `skpw_` 로 시작한다(`skpw_items_v1` · `skpw_meta_v1` · `skpw_pin_v1` · `skpw_lang_v1` · `skpw_tab_v1` · `skpw_openai_key` · `skpw_a2hs_hide_v1` · `skpw_photos` · `skpw_capture_draft` …). 같은 `github.io` 오리진의 다른 앱과 겹치지 않는다.
-- 서비스워커 캐시: `seori-karrot-v2`.
+- 지시서 문서 필드: `no · img(사진 1) · img2(사진 2) · src(예전 한 장 기록) · name · price · kno · kdate · itemId · doneAt · createdAt · updatedAt`
 
 ## 매장 비밀번호
 
-- 같은 매장 기기끼리 실시간으로 같이 쓰기 위해 `shops/seori-karrot/config/main` 의 `pinHash`(SHA-256, 평문 저장 없음)로 잠근다.
-- 처음 여는 폰은 비밀번호를 한 번 넣으면 그 폰에 기억된다(`skpw_pin_v1`).
-- 매장 공용 비밀번호를 바꾸려면 더보기(⋯) → 🔒 **매장 비밀번호 바꾸기** (지금 비밀번호 → 새 4~6자리).
-- 아직 초기 비밀번호(1515)를 안 바꾼 매장에서는 잠금 화면에 "처음 여는 폰이면 초기 비밀번호 1515" 안내가 보이고, 바꾸면 사라진다.
+- `shops/seori-karrot/config/main` 의 `pinHash`(SHA-256, 평문 저장 없음)로 잠근다. **처음은 1515**.
+- 처음 여는 폰에서 1515를 넣으면 그 값이 매장 비밀번호로 저장되고, 이 폰은 기억한다(`skpw_pin_v1`).
+- 매장 비밀번호를 바꾸려면 더보기(⋯) → 🔒 **매장 비밀번호 바꾸기** (지금 비밀번호 → 새 4~6자리).
 
 ## 브랜딩
 
-- 이름: **🥕 서리당근** (manifest `name`/`short_name`, `apple-mobile-web-app-title`, `application-name`)
-- 테마: 서리 에메랄드 헤더(`#12A183 → #0B5B4A`) + 프로스트 민트 포인트 (`theme_color #0E7A63`, 배경 `#F3F8F5`)
-- 아이콘: 서리 에메랄드 타일에 프로스트 민트 잎 당근 (`icon-180/192/512.png`)
-- AI 프롬프트·해시태그·CJ 송장 발송인은 매장 이름 `서리놀이터`, CJ 주문번호 접두사 `SR-`.
+- 이름: **🥕 서리당근** (manifest `name`/`short_name`, `apple-mobile-web-app-title`, `application-name`, 헤더)
+- 테마: **서리 에메랄드** 헤더(`#12A183 → #0B5B4A`) + 프로스트 민트 포인트 · 배경 `#F3F8F5` · `theme_color #0E7A63`
+- 품번 접두사 **`SR-`** (`SR-001` → `SR-002`), 매장 이름 `서리놀이터`
 
 ## 파일
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 앱 전체(화면·Firestore·AI·사진 분할). `_test/build.py` 로 `dream-karrot-pwa/index.html` 에서 생성 |
-| `manifest.webmanifest` | 설치 정보(이름·start_url `./` · scope `./` · 아이콘) |
-| `sw.js` | 오프라인 캐시 (`seori-karrot-v2`) |
-| `icon-180.png` · `icon-192.png` · `icon-512.png` | 아이콘 (`_test/make_icons.py` 로 생성) |
+| `index.html` | 앱 전체(3탭 · Firestore · AI · 사진 분할 · 매장 비밀번호) — `tools/build_seori.py` 로 생성 |
+| `tools/build_seori.py` | `work/dream-karrot-only-pwa/index.html`(v5) → 이 앱으로 바꾸는 빌드 스크립트(이름·테마·경로·키·품번·잠금) |
+| `manifest.webmanifest` · `sw.js`(`seori-karrot-v3`) · `icon-180/192/512.png` · `NotoSansThai.ttf` | PWA |
+| `_test/test_seori_v3.py` | 로컬 Playwright 검증(390×844·320px·ko/th/en · OpenAI만 목 · **Firestore는 읽기만**) |
+| `_test/live_check.py` | 라이브 URL **읽기 전용** 검증 (Firestore `/Write/channel` 차단 · 앞뒤 데이터 대조) |
 
-## 검증
+## 빌드 · 검증
 
-`_test/test_seori.py` — 목 Firestore + 목 OpenAI, 390×844 (320 좁은 폰 포함), **100/100 통과**:
+```bash
+# 1) 드림 당근셀러 v5 가 최신인지 먼저 확인(그 앱이 원본이다)
+python3 work/dream-karrot-only-pwa/tools/build_from_v29.py
 
-- 4탭 전체 흐름: 사진 분할 → 저장 → 업로드함 → 번장 출고완료 → 당근 출고(사진 2장 → AI 5칸 → 달력 → 지시서 → 카톡 → 출고 완료 → 오늘 매출)
-- 한국어·태국어·영어, 가로 넘침 0, 콘솔 오류 0
-- **모든 Firestore 접근이 `shops/seori-karrot/**`(읽기 예외: `shops/common/config/openai`) — `shops/dream` · `shops/dream-karrot-only` · `shops/seori` 문서 무변경**
-- localStorage·IndexedDB 키가 전부 `skpw_*`
-- 매장 비밀번호 게이트(초기 1515 안내 → 바꾸면 숨김, `config/main` 에는 해시만)
+# 2) 서리당근 다시 만들기
+python3 work/seori-karrot-pwa/tools/build_seori.py
 
-### 실제 Firestore 연동 확인 — 12/12 통과 (`_test/real_sync_check.py`)
+# 3) 로컬 검증 (45개)
+LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
+  python3 work/seori-karrot-pwa/_test/test_seori_v3.py
 
-로컬 서빙이지만 브라우저 키가 `github.io` 리퍼러만 허용하므로, googleapis 요청의 Referer 만 라이브 오리진으로 맞춰 **진짜 DB**에 붙여 확인한다.
+# 4) 라이브 읽기 전용 점검
+LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
+  python3 work/seori-karrot-pwa/_test/live_check.py
+```
 
-- 실제 DB 연결(실시간 공유) · 초기 비밀번호 1515로 잠금 해제
-- 1번 탭 저장 → `shops/seori-karrot/items`·`share` 에 실제 문서 생성(내용 확인)
-- 4번 탭 → 출고지시서가 실제 DB에 저장(`kst=1`·수거번호·출고 날짜·금액)
-- `shops/dream`(items 29·share 17·meta 1) · `shops/dream-karrot-only`(items 1·meta 1) **무변경**
-- 만든 테스트 문서는 끝나고 전부 삭제(config/main 만 남김)
+검증 항목(45개): 매장 비밀번호(틀린 번호 거절 → 1515 통과 → 새로고침 후 기억) · 서리 에메랄드 테마 · 🥕 서리당근 3탭 · 번장 문구 0건 ·
+3번 탭 2칸 바 · 사진 1·2(순서 무관) · 사진 2장 저장(img·img2)·나란히 표시 · 카드 심플 · 개별/전체 선택 · 일괄 출고완료 → 매출 → ↩️ 복구 ·
+예전 한 장 기록(src) 호환 · 매출 화면 · 한·태·영 · 320px 넘침 0 · 콘솔·페이지 에러 0 ·
+localStorage 전부 `skpw_*` · Firestore 요청이 `shops/seori-karrot` 만(드림 경로 0건) · 쓰기 차단 · 데이터 무변경.
 
-### 라이브 읽기 전용 점검 — 29/29 통과 (`_test/live_check.py`)
+스크린샷: `_test/shots_v3/seori_v3_01_make_ko.png` ~ `seori_v3_06_list_320.png`, 라이브는 `_test/shots_v3/live_*.png`.
 
-https://jiwoncap1516-creator.github.io/seori-karrot/ 를 390×844로 열어:
-- 서빙된 `index.html` = 로컬과 md5 일치 · manifest 이름·theme · `seori-karrot-v1` 캐시 · 아이콘 200
-- 제목·헤더·4탭·태국어 전환·잠금 해제(1515) · 가로 넘침 0 · 콘솔·페이지 오류 0
-- Firestore 요청 경로가 전부 `shops/seori-karrot/**`(+공용 OpenAI 키) · `shops/dream`·`shops/dream-karrot-only` 무변경
-- 스크린샷: `_test/live/live_01_capture_390.png` ~ `live_05_kship_th_390.png`
+## 변경 이력
 
-### v2 (2026-12-17) — 📋 지시서 화면 맨 위 `＋ 판매완료 등록` 버튼 (서리 에메랄드)
-- `dream-karrot` v32 와 같은 버튼을 **서리 에메랄드**(민트 바탕 · 에메랄드 점선)로 넣었다 — 지시서를 보다가 바로 사진 2장 화면으로.
-- `_test/test_addtop.py` 17개(버튼 위치·문구·눌렀을 때 사진 화면·칩 복귀·한/태/영·320·390) · `_test/test_seori.py` **100/100** 회귀 통과.
-
-실행:
-
-    LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
-      python3 work/seori-karrot-pwa/_test/test_seori.py
-
-    LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
-      python3 work/seori-karrot-pwa/_test/real_sync_check.py       # 진짜 DB 연동(끝나고 자동 정리)
-
-    LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
-      python3 work/seori-karrot-pwa/_test/live_check.py            # 라이브 읽기 전용 점검
-
-    python3 work/seori-karrot-pwa/_test/firestore_setup.py status   # shops/* 문서 수 확인
-    python3 work/seori-karrot-pwa/_test/firestore_setup.py clean    # config/main 만 남기고 정리
-
-빌드(원본 dream-karrot v30 이 바뀌면 다시):
-
-    python3 work/seori-karrot-pwa/_test/build.py
-    python3 work/seori-karrot-pwa/_test/make_icons.py
-
-## 배포
-
-`main` 브랜치 루트를 그대로 GitHub Pages 로 올린다. `_test/` · `icon-source.png` · `*.py` 는 `.gitignore` 로 제외.
+- **v3 (2026-12-17)** — `드림 당근셀러` v5 코드베이스로 **완전 재구축**. 4탭(번장 관리 포함) → **3탭**(촬영·분할 / 상품 다운 / 당근 출고), 번장 기능 0%.
+  3번 탭은 드림 당근셀러 v3 그대로 — 2칸 전환 바 · 사진 2장(순서 무관, img·img2) · 심플 카드 · 체크 일괄 출고완료 · ↩️ 복구 · 매출 화면.
+  서리 에메랄드 테마 · 품번 `SR-` · 매장 비밀번호 1515 유지 · `sw` 캐시 `seori-karrot-v3`.
+- v2 (2026-12-17) — dream-karrot v32 기반 4탭 · 지시서 맨 위 `＋ 판매완료 등록` 버튼.
+- v1 (2026-12-17) — dream-karrot v30 기반 최초 구축.

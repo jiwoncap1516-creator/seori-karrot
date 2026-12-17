@@ -1,17 +1,18 @@
-/* 🥕 서리당근 — 서비스 워커 (dream-karrot v30 엔진 · 캐시·오리진 경로는 서리 전용)
+/* 🥕 서리당근 — 서비스 워커
    앱 껍데기(index.html · manifest · 아이콘)를 캐시해 오프라인에서도 열린다.
    · 화면 이동(navigation): 네트워크 우선 → 실패하면 캐시(index.html)
    · 그 밖의 정적 파일: 캐시 우선 → 없으면 네트워크(받으면 캐시에 저장)
-   사진·상품 데이터는 폰(IndexedDB/localStorage)에 있고, 공용 저장소(Firebase) 요청은
-   바깥 오리진이라 이 워커가 건드리지 않는다(오프라인이면 브라우저가 그대로 실패시킨다). */
-const CACHE = 'seori-karrot-v2';   /* v2: 📋 지시서 화면 맨 위 '＋ 판매완료 등록' 버튼(서리 에메랄드) → 사진 2장 화면 바로 열기 (한·태·영) · dream-karrot v32 엔진 */
+   사진·상품 데이터는 폰(localStorage)과 새 저장소 경로(shops/seori-karrot)에 있다.
+   바깥 오리진(Firebase·OpenAI) 요청은 이 워커가 건드리지 않는다. */
+const CACHE = 'seori-karrot-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './NotoSansThai.ttf'
 ];
 
 self.addEventListener('install', (e) => {
