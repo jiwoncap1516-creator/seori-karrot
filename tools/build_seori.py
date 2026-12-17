@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""🥕 서리당근(seori-karrot) — `드림 당근셀러`(dream-karrot-only) v5 코드베이스로 재구축.
+"""🥕 서리당근(seori-karrot) — `드림 당근셀러`(dream-karrot-only) v6 코드베이스로 재구축.
 
-`work/dream-karrot-only-pwa/index.html`(3탭 · 번장 0% · 당근 출고 v3)을 그대로 읽어
+`work/dream-karrot-only-pwa/index.html`(3탭 · 번장 0% · 당근 출고 v4)을 그대로 읽어
   · 이름·테마를 서리 에메랄드로
   · Firestore 경로 `shops/dream-karrot-only` → `shops/seori-karrot`
   · localStorage·IndexedDB 접두사 `dkonly_` → `skpw_`
@@ -117,10 +117,10 @@ rep(".shact2 .sact.save{border-color:transparent;background:linear-gradient(155d
 rep(".dks-t2.on{border-color:transparent;background:linear-gradient(155deg,#FF8235,#FF6F0F);color:#fff;box-shadow:0 12px 22px -18px rgba(255,111,15,.95)}",
     ".dks-t2.on{border-color:transparent;background:linear-gradient(155deg,#12A183,#0B5B4A);color:#fff;box-shadow:0 12px 22px -18px rgba(11,91,74,.95)}")
 rep(".dks-t2.on .n{color:#FFE6D2}", ".dks-t2.on .n{color:#CFF6E8}")
-rep(".dks-cta{width:100%;height:58px;border:0;border-radius:16px;background:linear-gradient(155deg,#FF8235,#FF6F0F);color:#fff;font-size:17px;font-weight:900;letter-spacing:-.3px;box-shadow:0 14px 24px -16px rgba(255,111,15,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}",
-    ".dks-cta{width:100%;height:58px;border:0;border-radius:16px;background:linear-gradient(155deg,#12A183,#0B5B4A);color:#fff;font-size:17px;font-weight:900;letter-spacing:-.3px;box-shadow:0 14px 24px -16px rgba(11,91,74,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}")
-rep(".dks-bk-done{height:50px;border:0;border-radius:13px;background:linear-gradient(155deg,#1FA152,#16803C);color:#fff;font-size:15px;font-weight:900;letter-spacing:-.3px;box-shadow:0 12px 22px -18px rgba(22,128,60,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}",
-    ".dks-bk-done{height:50px;border:0;border-radius:13px;background:linear-gradient(155deg,#12A183,#0B5B4A);color:#fff;font-size:15px;font-weight:900;letter-spacing:-.3px;box-shadow:0 12px 22px -18px rgba(11,91,74,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}")
+rep(".dks-cta{width:100%;height:60px;border:0;border-radius:16px;background:linear-gradient(155deg,#FF8235,#FF6F0F);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.3px;box-shadow:0 14px 24px -16px rgba(255,111,15,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}",
+    ".dks-cta{width:100%;height:60px;border:0;border-radius:16px;background:linear-gradient(155deg,#12A183,#0B5B4A);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.3px;box-shadow:0 14px 24px -16px rgba(11,91,74,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}")
+rep(".dks-bk-done{height:54px;border:0;border-radius:14px;background:linear-gradient(155deg,#1FA152,#16803C);color:#fff;font-size:16px;font-weight:900;letter-spacing:-.3px;box-shadow:0 12px 22px -18px rgba(22,128,60,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}",
+    ".dks-bk-done{height:54px;border:0;border-radius:14px;background:linear-gradient(155deg,#12A183,#0B5B4A);color:#fff;font-size:16px;font-weight:900;letter-spacing:-.3px;box-shadow:0 12px 22px -18px rgba(11,91,74,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}")
 s = s.replace("#16803C", "#0E7A63").replace("#1B7A40", "#0B5B4A").replace("#1FA152", "#12A183")
 rep('<meta name="theme-color" content="#0F5132" />', '<meta name="theme-color" content="#0E7A63" />')
 
