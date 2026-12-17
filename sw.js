@@ -4,7 +4,7 @@
    · 그 밖의 정적 파일: 캐시 우선 → 없으면 네트워크(받으면 캐시에 저장)
    사진·상품 데이터는 폰(IndexedDB/localStorage)에 있고, 공용 저장소(Firebase) 요청은
    바깥 오리진이라 이 워커가 건드리지 않는다(오프라인이면 브라우저가 그대로 실패시킨다). */
-const CACHE = 'seori-karrot-v1';   /* v1: dream-karrot v30 그대로 — 사진 분할·번장 관리·4번 탭 당근 출고 v2 (사진 2장 → AI 5칸 → 📋 출고지시서 → ✅ 출고 완료) · shops/seori-karrot 전용 */
+const CACHE = 'seori-karrot-v2';   /* v2: 📋 지시서 화면 맨 위 '＋ 판매완료 등록' 버튼(서리 에메랄드) → 사진 2장 화면 바로 열기 (한·태·영) · dream-karrot v32 엔진 */
 const ASSETS = [
   './',
   './index.html',
