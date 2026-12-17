@@ -62,13 +62,37 @@
 - localStorage·IndexedDB 키가 전부 `skpw_*`
 - 매장 비밀번호 게이트(초기 1515 안내 → 바꾸면 숨김, `config/main` 에는 해시만)
 
+### 실제 Firestore 연동 확인 — 12/12 통과 (`_test/real_sync_check.py`)
+
+로컬 서빙이지만 브라우저 키가 `github.io` 리퍼러만 허용하므로, googleapis 요청의 Referer 만 라이브 오리진으로 맞춰 **진짜 DB**에 붙여 확인한다.
+
+- 실제 DB 연결(실시간 공유) · 초기 비밀번호 1515로 잠금 해제
+- 1번 탭 저장 → `shops/seori-karrot/items`·`share` 에 실제 문서 생성(내용 확인)
+- 4번 탭 → 출고지시서가 실제 DB에 저장(`kst=1`·수거번호·출고 날짜·금액)
+- `shops/dream`(items 29·share 17·meta 1) · `shops/dream-karrot-only`(items 1·meta 1) **무변경**
+- 만든 테스트 문서는 끝나고 전부 삭제(config/main 만 남김)
+
+### 라이브 읽기 전용 점검 — 29/29 통과 (`_test/live_check.py`)
+
+https://jiwoncap1516-creator.github.io/seori-karrot/ 를 390×844로 열어:
+- 서빙된 `index.html` = 로컬과 md5 일치 · manifest 이름·theme · `seori-karrot-v1` 캐시 · 아이콘 200
+- 제목·헤더·4탭·태국어 전환·잠금 해제(1515) · 가로 넘침 0 · 콘솔·페이지 오류 0
+- Firestore 요청 경로가 전부 `shops/seori-karrot/**`(+공용 OpenAI 키) · `shops/dream`·`shops/dream-karrot-only` 무변경
+- 스크린샷: `_test/live/live_01_capture_390.png` ~ `live_05_kship_th_390.png`
+
 실행:
 
     LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
       python3 work/seori-karrot-pwa/_test/test_seori.py
 
     LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
-      python3 work/seori-karrot-pwa/_test/live_check.py      # 라이브 읽기 전용 점검
+      python3 work/seori-karrot-pwa/_test/real_sync_check.py       # 진짜 DB 연동(끝나고 자동 정리)
+
+    LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
+      python3 work/seori-karrot-pwa/_test/live_check.py            # 라이브 읽기 전용 점검
+
+    python3 work/seori-karrot-pwa/_test/firestore_setup.py status   # shops/* 문서 수 확인
+    python3 work/seori-karrot-pwa/_test/firestore_setup.py clean    # config/main 만 남기고 정리
 
 빌드(원본 dream-karrot v30 이 바뀌면 다시):
 
