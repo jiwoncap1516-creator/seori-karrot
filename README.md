@@ -49,21 +49,21 @@
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 앱 전체(3탭 · Firestore · AI · 사진 분할 · 매장 비밀번호) — `tools/build_seori.py` 로 생성 |
-| `tools/build_seori.py` | `work/dream-karrot-only-pwa/index.html`(v6) → 이 앱으로 바꾸는 빌드 스크립트(이름·테마·경로·키·품번·잠금) |
-| `manifest.webmanifest` · `sw.js`(`seori-karrot-v4`) · `icon-180/192/512.png` · `NotoSansThai.ttf` | PWA |
+| `tools/build_seori.py` | `work/dream-karrot-only-pwa/index.html`(v7) → 이 앱으로 바꾸는 빌드 스크립트(이름·테마·경로·키·품번·잠금) |
+| `manifest.webmanifest` · `sw.js`(`seori-karrot-v5`) · `icon-180/192/512.png` · `NotoSansThai.ttf` | PWA |
 | `_test/test_seori_v4.py` | 로컬 Playwright 검증(390×844·320px·ko/th/en · OpenAI만 목 · **Firestore는 읽기만**) |
 | `_test/live_check.py` | 라이브 URL **읽기 전용** 검증 (Firestore `/Write/channel` 차단 · 앞뒤 데이터 대조) |
 
 ## 빌드 · 검증
 
 ```bash
-# 1) 드림 당근셀러 v6 가 최신인지 먼저 확인(그 앱이 원본이다)
+# 1) 드림 당근셀러 v7 이 최신인지 먼저 확인(그 앱이 원본이다)
 python3 work/dream-karrot-only-pwa/tools/build_from_v29.py
 
 # 2) 서리당근 다시 만들기
 python3 work/seori-karrot-pwa/tools/build_seori.py
 
-# 3) 로컬 검증 (81개)
+# 3) 로컬 검증 (84개)
 LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
   python3 work/seori-karrot-pwa/_test/test_seori_v4.py
 
@@ -72,15 +72,17 @@ LD_LIBRARY_PATH=/workspace/.pwlibs/root/usr/lib/x86_64-linux-gnu \
   python3 work/seori-karrot-pwa/_test/live_check.py
 ```
 
-검증 항목(81개 · 2026-12-18 v4): 매장 비밀번호(틀린 번호 거절 → 1515 통과 → 새로고침 후 기억) · 서리 에메랄드 테마 · 🥕 서리당근 3탭 · 번장 문구 0건 ·
+검증 항목(84개 · 2026-12-18 v5): **3번 탭 첫 화면 = 📋 출고지시서 목록(버튼 안 눌러도 · 예전 폰 `sub:'make'` 저장도 목록으로 시작)** · 매장 비밀번호(틀린 번호 거절 → 1515 통과 → 새로고침 후 기억) · 서리 에메랄드 테마 · 🥕 서리당근 3탭 · 번장 문구 0건 ·
 상단 집계(오늘 출고 N건·OOO원 / 전체 지시서 N건·OOO원 — 서리당근 자기 지시서만 · KST 오늘 MM/DD) · 날짜별 묶음(9가지 날짜 표기 한 키, 같은 날짜 중복 0) ·
 📊 매출확인(전체·날마다 매출·기간조회 즉시 합계·사진) · ✏️ 수정(지시서 · 2번 탭 상품) · 🗑️ 삭제 → ↩️ 복구(지시서 · 2번 탭 상품) · 1번 탭 ↩️ 사진 복구 ·
 일괄 출고완료 → 완료 매출 이력(`done`) 저장 → ↩️ 복구 · 예전 한 장 기록(src) 호환 · 한·태·영 · 320px 넘침 0 · 콘솔·페이지 에러 0 ·
 localStorage 전부 `skpw_*` · Firestore 요청이 `shops/seori-karrot` 만(드림 경로 0건) · 쓰기 차단 · 데이터 무변경.
 
-스크린샷: `_test/shots_v4/seori_v4_01_make_ko.png` ~ `seori_v4_06_list_320.png` + `seori_v4_03_sales_modal_ko.png` · `seori_v4_07_share_undo_ko.png`, 라이브는 `_test/shots_v4/live_seori_v4_*.png`.
+스크린샷: `_test/shots_v4/seori_v5_00_first_list_ko.png`(v5 첫 진입 목록) · `seori_v4_01_make_ko.png` ~ `seori_v4_06_list_320.png` + `seori_v4_03_sales_modal_ko.png` · `seori_v4_07_share_undo_ko.png`, 라이브는 `_test/shots_v4/live_seori_v4_*.png`.
 
 ## 변경 이력
+
+- **v5 (2026-12-18)** — 3번 탭 🚚 당근 출고에 들어가면 `[📋 출고지시서]`를 누르지 않아도 **전체 출고지시서 목록이 기본으로 보입니다**(드림 당근셀러 v7과 같은 동작 · `ks.sub` 기본값 `'make'` → `'list'` · 예전 폰 `sub:'make'` 저장도 새로고침하면 목록 · 폼 내용 유지). 그 밖의 v4 기능은 그대로. 로컬 검증 84개 통과 · `sw` 캐시 **seori-karrot-v5**.
 
 - **v4 (2026-12-18)** — `드림 당근셀러` v6 코드베이스로 재빌드: 상단 집계(오늘 출고·전체 지시서 — 서리당근 자기 지시서만, KST 오늘 MM/DD) · 날짜(MM/DD)별 묶음(중복 0) · 카드 `✏️ 수정`/`🗑️ 삭제`/`↩️ 복구` · 📊 매출확인(날마다·기간조회) · 2번 탭 `✏️ 수정`/`🗑`→`↩️ 복구` · 1번 탭 `↩️ 사진 복구` · 큼직한 UI. 로컬 검증 81개 통과 · `sw` 캐시 **seori-karrot-v4**.
 - **v3 (2026-12-17)** — `드림 당근셀러` v5 코드베이스로 **완전 재구축**. 4탭(번장 관리 포함) → **3탭**(촬영·분할 / 상품 다운 / 당근 출고), 번장 기능 0%.
